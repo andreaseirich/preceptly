@@ -31,3 +31,11 @@ class PdfJsHardeningTest(SimpleTestCase):
         major = int(version.split(".")[0])
         # CVE-2024-4367 is fixed as of 4.2.67
         self.assertGreaterEqual(major, 5, f"pdf.js {version} ist zu alt")
+
+    def test_shipped_pdfjs_is_the_legacy_build_for_older_browsers(self):
+        """01.12.2026: Auf dem Gerät eines Elternteils (Safari 18.7) blieb das PDF im Whiteboard leer. Die Standardfassung
+        von pdf.js ruft sehr neue Funktionen auf (etwa Map.getOrInsertComputed). Nur die legacy-Fassung bringt sie selbst
+        mit (core-js). Beim Aktualisieren von pdf.js deshalb immer die Dateien aus legacy/build/ nehmen."""
+        for name in ("pdf.min.mjs", "pdf.worker.min.mjs"):
+            source = (PDFJS_DIR / name).read_text(encoding="utf-8")
+            self.assertIn("__core-js_shared__", source, f"{name} ist nicht die legacy-Fassung")

@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fix (2026-12-02) — Aussagen zur KI-Stundenplanung berichtigt
 - „KI ohne personenbezogene Daten“ traf nicht zu. Neue Texte auf Startseite, FAQ, README, SECURITY.md und PRD.md, Warnhinweise an den Eingabefeldern, neue Seite `/ai-data/` (Deutsch und Englisch). Datenschutzerklärung und AVV unverändert.
 
+### Fix (2026-12-01) — PDF im Whiteboard blieb auf älteren Geräten leer
+- Die Standardfassung von pdf.js 6.3.289 braucht sehr neue Browser-Funktionen (`Map.getOrInsertComputed` u. a.). Auf Safari 18.7 (Gerät eines Elternteils) kam das PDF an, wurde aber nicht gezeichnet. Preceptly liefert jetzt die `legacy`-Fassung derselben Version aus (`pdfjs-dist@6.3.289`, `legacy/build/`), die diese Funktionen selbst mitbringt. Die Dateien sind etwa 112 KB größer.
+
 ### Fix (2026-11-28) — Erster Demo-Login des Tages blieb nicht angemeldet
 - Die tägliche Auffrischung setzte das Demo-Passwort jedes Mal neu, und damit verwarf Django alle Sitzungen der Demo-Konten. Das Passwort wird jetzt nur noch gesetzt, wenn es nicht (mehr) stimmt. Einzelheiten: `docs/features/feat-demo-daten-verschieben.md`.
 
