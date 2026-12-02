@@ -71,6 +71,7 @@ class GenerateLessonPlanExtraContextTest(TestCase):
             reverse("ai:generate_lesson_plan", kwargs={"lesson_id": self.session.pk}),
             data={
                 "extra_notes": "Bitte auf Textaufgaben eingehen",
+                "confirm_no_personal_data": "1",
                 "extra_pdf": SimpleUploadedFile(
                     "worksheet.pdf", pdf_bytes, content_type="application/pdf"
                 ),
@@ -87,6 +88,7 @@ class GenerateLessonPlanExtraContextTest(TestCase):
         response = self.client.post(
             reverse("ai:generate_lesson_plan", kwargs={"lesson_id": self.session.pk}),
             data={
+                "confirm_no_personal_data": "1",
                 "extra_pdf": SimpleUploadedFile(
                     "not-a-pdf.pdf", b"not a pdf", content_type="application/pdf"
                 ),
@@ -110,3 +112,26 @@ class GenerateLessonPlanExtraContextTest(TestCase):
         call_kwargs = mock_service.generate_lesson_plan.call_args.kwargs
         self.assertEqual(call_kwargs["extra_notes"], "")
         self.assertEqual(call_kwargs["extra_pdf_text"], "")
+
+    @patch("apps.ai.views.LessonPlanService")
+    def test_own_input_without_confirmation_is_not_processed(self, mock_service_class):
+        url = reverse("ai:generate_lesson_plan", kwargs={"lesson_id": self.session.pk})
+        for data in (
+            {"extra_notes": "Bitte Brüche üben"},
+            {
+                "extra_pdf": SimpleUploadedFile(
+                    "a.pdf", _make_pdf("Aufgabe"), content_type="application/pdf"
+                )
+            },
+        ):
+            response = self.client.post(url, data=data, follow=True, HTTP_ACCEPT_LANGUAGE="de")
+            self.assertContains(response, "Bitte bestätige")
+        mock_service_class.return_value.generate_lesson_plan.assert_not_called()
+
+    def test_the_form_carries_the_warnings_and_the_confirmation(self):
+        response = self.client.get(
+            reverse("lessons:detail", kwargs={"pk": self.session.pk}), HTTP_ACCEPT_LANGUAGE="de"
+        )
+        self.assertContains(response, 'id="ai-notes-warning"')
+        self.assertContains(response, 'id="ai-pdf-warning"')
+        self.assertContains(response, 'name="confirm_no_personal_data"')

@@ -8191,3 +8191,9 @@ msgstr "z. B. Thema, Schwierigkeit, Art der Aufgaben (keine Namen oder persönli
 
 msgid "The text in the PDF is sent to the language model. Only upload material without names or personal details, and check headers, footers and filled-in fields first."
 msgstr "Der Text aus dem PDF geht an das Sprachmodell. Lade nur Material ohne Namen und persönliche Angaben hoch und prüfe vorher Kopfzeilen, Fußzeilen und ausgefüllte Felder."
+
+msgid "Please confirm that your notes and material contain no confidential or personal information."
+msgstr "Bitte bestätige, dass deine Hinweise und dein Material keine vertraulichen oder personenbezogenen Informationen enthalten."
+
+msgid "I have checked: my notes and material contain no confidential or personal information. (Required if you add notes or a PDF.)"
+msgstr "Ich habe geprüft: Meine Hinweise und mein Material enthalten keine vertraulichen oder personenbezogenen Informationen. (Pflicht, wenn du Hinweise oder ein PDF mitgibst.)"

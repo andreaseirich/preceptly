@@ -271,6 +271,23 @@
             <p id="ai-pdf-warning" class="alert-warning" style="margin: 0 0 6px; font-size: 0.9em;">{% trans "The text in the PDF is sent to the language model. Only upload material without names or personal details, and check headers, footers and filled-in fields first." %}</p>
             <input type="file" name="extra_pdf" id="id_extra_pdf" accept="application/pdf" aria-describedby="ai-pdf-warning">
         </div>
+        <div style="margin-bottom: 10px;">
+            <label for="id_confirm_no_personal_data" style="display: flex; gap: 8px; align-items: flex-start;">
+                <input type="checkbox" name="confirm_no_personal_data" value="1" id="id_confirm_no_personal_data">
+                <span>{% trans "I have checked: my notes and material contain no confidential or personal information. (Required if you add notes or a PDF.)" %}</span>
+            </label>
+        </div>
+        <script nonce="{{ csp_nonce }}">
+        (function () {
+            var notes = document.getElementById("id_extra_notes");
+            var pdf = document.getElementById("id_extra_pdf");
+            var box = document.getElementById("id_confirm_no_personal_data");
+            function update() { box.required = notes.value.trim() !== "" || pdf.files.length > 0; }
+            notes.addEventListener("input", update);
+            pdf.addEventListener("change", update);
+            update();
+        })();
+        </script>
         <button type="submit" class="btn" style="background: var(--accent); color: var(--on-accent, #fff);">
             {% if has_lesson_plan %}
                 {% icon "refresh-cw" %} KI-Lektionsplan neu generieren

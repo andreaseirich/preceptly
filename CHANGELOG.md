@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Datenschutz (2026-12-02) — Weniger personenbezogene Angaben an das Sprachmodell
+- Maskierung erweitert (Genitiv, Namen anderer Schüler, gespeicherte Schule und Kontaktwerte, beschriftete Zeilen, Geburtsdaten, Anschriften, Fach und Klassenstufe). Datum, Status und frühere Stunden werden nicht mehr gesendet. Eigene Hinweise und PDFs verlangen eine serverseitig geprüfte Bestätigung. Keine Anonymisierung.
+
 ### Fix (2026-12-02) — Aussagen zur KI-Stundenplanung berichtigt
 - „KI ohne personenbezogene Daten“ traf nicht zu. Neue Texte auf Startseite, FAQ, README, SECURITY.md und PRD.md, Warnhinweise an den Eingabefeldern, neue Seite `/ai-data/` (Deutsch und Englisch). Datenschutzerklärung und AVV unverändert.
 

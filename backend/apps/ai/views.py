@@ -43,6 +43,24 @@ def generate_lesson_plan(request, lesson_id):
             return redirect(next_url)
         return redirect("lessons:detail", pk=lesson_id)
 
+    # Eigene Texte oder Material nur mit ausdrücklicher Bestätigung (vor Zählern und PDF-Verarbeitung)
+    has_own_input = bool((request.POST.get("extra_notes") or "").strip()) or bool(
+        request.FILES.get("extra_pdf")
+    )
+    if has_own_input and request.POST.get("confirm_no_personal_data") != "1":
+        messages.error(
+            request,
+            _(
+                "Please confirm that your notes and material contain no confidential or personal information."
+            ),
+        )
+        next_url = request.POST.get("next") or request.GET.get("next")
+        if next_url and url_has_allowed_host_and_scheme(
+            next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+        ):
+            return redirect(next_url)
+        return redirect("lessons:detail", pk=lesson_id)
+
     # Demo-Konto: Tageslimit (3 KI-Generierungen)
     if is_demo_user(request.user):
         if demo_ai_limit_reached(request.user):
