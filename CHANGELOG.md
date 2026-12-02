@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Datenschutz (2026-12-02) — Weniger personenbezogene Angaben an das Sprachmodell
+- Maskierung erweitert (Genitiv, Namen anderer Schüler, gespeicherte Schule und Kontaktwerte, beschriftete Zeilen, Geburtsdaten, Anschriften, Fach und Klassenstufe). Datum, Status und frühere Stunden werden nicht mehr gesendet. Eigene Hinweise und PDFs verlangen eine serverseitig geprüfte Bestätigung. Keine Anonymisierung.
+
+### Fix (2026-12-02) — Aussagen zur KI-Stundenplanung berichtigt
+- „KI ohne personenbezogene Daten“ traf nicht zu. Neue Texte auf Startseite, FAQ, README, SECURITY.md und PRD.md, Warnhinweise an den Eingabefeldern, neue Seite `/ai-data/` (Deutsch und Englisch). Datenschutzerklärung und AVV unverändert.
+
 ### Fix (2026-11-28) — Erster Demo-Login des Tages blieb nicht angemeldet
 - Die tägliche Auffrischung setzte das Demo-Passwort jedes Mal neu, und damit verwarf Django alle Sitzungen der Demo-Konten. Das Passwort wird jetzt nur noch gesetzt, wenn es nicht (mehr) stimmt. Einzelheiten: `docs/features/feat-demo-daten-verschieben.md`.
 

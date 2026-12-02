@@ -1026,6 +1026,12 @@ def ratelimited(request, exception):
     return response
 
 
+class AiDataView(TemplateView):
+    """Public explanation of what happens to data when an AI lesson plan is generated."""
+
+    template_name = "core/ai_data.html"
+
+
 class FaqView(TemplateView):
     """Public FAQ page — listed in robots.txt/sitemap.xml and shown to
     anonymous visitors in the nav, so it must not require login."""

@@ -165,20 +165,66 @@ FREE_TEXT_PHONE_PATTERN = re.compile(
     r")(?!\w)"
 )
 STUDENT_PLACEHOLDER = "[Schüler]"
+PERSON_PLACEHOLDER = "[Person]"
 
 
-def redact_free_text(text: str, names=()) -> str:
-    """Best-effort masking for free text a tutor typed or uploaded: the given
-    names (the student's), email addresses and phone numbers."""
+# Zeilen, die mit einer solchen Bezeichnung beginnen ("Name: ...", "Diagnose: ..."), verlieren ihren ganzen Rest.
+LABELLED_LINE_PATTERN = re.compile(
+    r"^([ \t]{0,8}(?:name|vorname|nachname|anschrift|adresse|wohnort|schule|geburtsdatum|geburtstag|diagnose"
+    r"|telefon|tel\.|handy|mobil|e-?mail|mutter|vater|eltern|erziehungsberechtigte|address|date of birth"
+    r"|school|diagnosis|phone)[ \t]{0,4}:)[ \t]{0,4}[^\n]{1,300}",
+    re.IGNORECASE | re.MULTILINE,
+)
+# Datum nur, wenn davor steht, dass es ein Geburtsdatum ist - Arbeitsblätter sind voller anderer Daten.
+BIRTH_DATE_PATTERN = re.compile(
+    r"(?<!\w)(geboren am|geboren|geb\.|geburtsdatum|born on|born|date of birth)([ \t:]{1,4})"
+    r"(?:[0-9]{1,2}\.[ \t]?[0-9]{1,2}\.[ \t]?[0-9]{2,4}|[0-9]{4}-[0-9]{2}-[0-9]{2}"
+    r"|[0-9]{1,2}\.[ \t]?[A-Za-zä]{3,9}[ \t][0-9]{4})",
+    re.IGNORECASE,
+)
+# "Hauptstraße 5", "Berliner Str. 12a" - optional mit Postleitzahl und Ort.
+STREET_PATTERN = re.compile(
+    r"(?<!\w)(?:[A-ZÄÖÜ][a-zäöüß\-]{1,30}(?:straße|strasse|str\.)|[A-ZÄÖÜ][a-zäöüß\-]{1,30} (?:Straße|Strasse|Str\.))"
+    r"[ ]{0,2}[0-9]{1,4}(?:[ ]?[a-z](?!\w))?"
+    r"(?:,?[ ]{1,2}[0-9]{5}[ ][A-ZÄÖÜ][a-zäöüß\-]{1,30})?"
+)
+# Andere Straßenarten nur zusammen mit Postleitzahl: "Lösungsweg 2" soll stehen bleiben.
+ADDRESS_WITH_ZIP_PATTERN = re.compile(
+    r"(?<!\w)[A-ZÄÖÜ][a-zäöüß\-]{1,30}[ ]?(?:[Ww]eg|[Gg]asse|[Aa]llee|[Pp]latz|[Rr]ing|[Dd]amm)"
+    r"[ ]{1,2}[0-9]{1,4}[a-z]?,?[ ]{1,2}[0-9]{5}[ ][A-ZÄÖÜ][a-zäöüß\-]{1,30}"
+)
+
+
+def _name_pattern(name: str) -> str:
+    # Auch Genitiv: "Mias", "Hans'", "Anna's"
+    return rf"(?<!\w){re.escape(name)}(?:['’]s|s|['’])?(?!\w)"
+
+
+def redact_free_text(text: str, names=(), other_names=(), known_values=()) -> str:
+    """Best-effort masking for free text a tutor typed or uploaded. This is NOT anonymisation.
+
+    names: the student's names (any capitalisation). other_names: names of the tutor's other students
+    (only in their stored capitalisation, so that "max." or "will" in a worksheet survive).
+    known_values: further stored values such as school, phone number or email addresses.
+    """
     if not text:
         return text
     # Contact details first: a name inside an email address ("max@...") must
     # not be replaced before the address as a whole is recognised.
     text = EMAIL_PATTERN.sub(REDACTED, text)
+    for value in sorted(
+        {v.strip() for v in known_values if v and len(v.strip()) >= 5}, key=len, reverse=True
+    ):
+        text = re.sub(rf"(?<!\w){re.escape(value)}(?!\w)", REDACTED, text, flags=re.IGNORECASE)
+    text = LABELLED_LINE_PATTERN.sub(rf"\1 {REDACTED}", text)
+    text = BIRTH_DATE_PATTERN.sub(rf"\1\2{REDACTED}", text)
+    text = STREET_PATTERN.sub(REDACTED, text)
+    text = ADDRESS_WITH_ZIP_PATTERN.sub(REDACTED, text)
     text = FREE_TEXT_PHONE_PATTERN.sub(REDACTED, text)
     unique_names = {n.strip() for n in names if n and len(n.strip()) >= 2}
     for name in sorted(unique_names, key=len, reverse=True):
-        text = re.sub(
-            rf"(?<!\w){re.escape(name)}(?!\w)", STUDENT_PLACEHOLDER, text, flags=re.IGNORECASE
-        )
+        text = re.sub(_name_pattern(name), STUDENT_PLACEHOLDER, text, flags=re.IGNORECASE)
+    others = {n.strip() for n in other_names if n and len(n.strip()) >= 3} - unique_names
+    for name in sorted(others, key=len, reverse=True):
+        text = re.sub(_name_pattern(name), PERSON_PLACEHOLDER, text)
     return text

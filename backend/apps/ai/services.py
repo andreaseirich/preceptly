@@ -16,6 +16,7 @@ from django.utils.translation import gettext_lazy as _
 from apps.ai.client import LLMClient, LLMClientError, LLMServiceUnavailableError
 from apps.ai.prompts import build_lesson_plan_prompt, extract_subject_from_student
 from apps.ai.utils_safety import redact_free_text, sanitize_context, strip_injection_patterns
+from apps.contracts.models import Contract
 from apps.lesson_plans.models import LessonPlan
 from apps.lessons.models import Session
 
@@ -139,8 +140,21 @@ class LessonPlanService:
             contract.first_name,
             contract.last_name,
         ]
-        extra_notes = redact_free_text(extra_notes, student_names)
-        extra_pdf_text = redact_free_text(extra_pdf_text, student_names)
+        other_names = []
+        for first, last in (
+            Contract.objects.filter(user=user)
+            .exclude(pk=contract.pk)
+            .values_list("first_name", "last_name")
+        ):
+            other_names += [f"{first} {last}", first, last]
+        known_values = [contract.school, contract.phone, contract.email, contract.parent_email]
+        extra_notes = redact_free_text(extra_notes, student_names, other_names, known_values)
+        extra_pdf_text = redact_free_text(extra_pdf_text, student_names, other_names, known_values)
+        # Fach und Klassenstufe sind ebenfalls frei eingetippt
+        for key in ("grade", "subjects"):
+            safe_context["student"][key] = redact_free_text(
+                safe_context["student"].get(key, ""), student_names, other_names, known_values
+            )
 
         # Build prompt
         system_prompt, user_prompt = build_lesson_plan_prompt(

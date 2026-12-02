@@ -69,7 +69,8 @@ ein allgemeines CRM oder mehrere Werkzeuge zusammenstecken muss.
 ### KI-Unterrichtsplanung
 - Unterrichtsplan für eine Stunde erzeugen, neu erzeugen, speichern
 - Zusätzlicher Kontext als Text oder PDF
-- Namen, E-Mail-Adressen und Telefonnummern werden vor dem Versand geschwärzt
+- Gespeicherte Personenfelder werden nicht an das Modell gesendet; in Freitext und PDF werden Namen, Kontaktdaten und weitere erkennbare Angaben nach Möglichkeit maskiert (keine Anonymisierung); eigene Eingaben verlangen eine Bestätigung
+- Warnhinweise an den Eingabefeldern und Informationsseite `/ai-data/`
 - Sprachmodell selbst gehostet (über Tailscale), ohne Schlüssel Mock-Modus
 
 ### Konto, Recht und Betrieb

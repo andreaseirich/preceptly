@@ -3905,14 +3905,6 @@ msgstr ""
 msgid "AI Lesson Plans"
 msgstr "KI-gestützte Stundenplanung"
 
-#: apps/core/templates/core/landing.html:300
-msgid ""
-"Generate structured lesson plans with AI — privacy-first, student data stays "
-"on your device."
-msgstr ""
-"Strukturierte Stundenpläne mit KI erstellen — datenschutzkonform, "
-"Schülerdaten bleiben lokal."
-
 #: apps/core/templates/core/landing.html:309
 msgid "Costs less than one lesson — saves you hours of admin."
 msgstr "Kostet weniger als eine Stunde – spart dir Stunden Verwaltungsaufwand."
@@ -7854,9 +7846,6 @@ msgstr "Jeder, der den Link kennt, kann diese Termine lesen. Der Link ist deshal
 msgid "The calendar service the tutor chooses receives the data in the tutor's own account and handles it under its own terms; Preceptly has no influence on that and does not know which service retrieves the link."
 msgstr "Der vom Tutor gewählte Kalenderdienst erhält die Daten im eigenen Konto des Tutors und verarbeitet sie nach seinen eigenen Bedingungen; darauf hat Preceptly keinen Einfluss und weiß auch nicht, welcher Dienst den Link abruft."
 
-msgid "Generate structured lesson plans with AI — names and contact details are removed first, and the model runs on our own hardware in Germany, not at an external AI provider."
-msgstr "Strukturierte Stundenpläne mit KI erstellen — Namen und Kontaktdaten werden vorher entfernt, und das Sprachmodell läuft auf unserer eigenen Hardware in Deutschland, nicht bei einem externen KI-Anbieter."
-
 msgid "No VAT is charged pursuant to § 19 UStG (German small business regulation). The prices are final prices."
 msgstr "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung). Die Preise sind Endpreise."
 
@@ -7982,9 +7971,6 @@ msgstr "15 Min. Fahrzeit"
 msgid "3 lessons"
 msgstr "3 Stunden"
 
-msgid "AI without personal data"
-msgstr "KI ohne personenbezogene Daten"
-
 msgid "Accept the data processing agreement (Art. 28 GDPR) directly in your settings."
 msgstr "Schließe den Auftragsverarbeitungsvertrag (Art. 28 DSGVO) direkt in den Einstellungen ab."
 
@@ -8008,9 +7994,6 @@ msgstr "Die Demo-Daten werden täglich zurückgesetzt. Bitte gib keine echten pe
 
 msgid "English"
 msgstr "Englisch"
-
-msgid "For AI lesson plans, names and contact details are removed first. The language model runs on our own hardware in Germany, not at an external AI provider."
-msgstr "Für KI-Stundenpläne werden Namen und Kontaktdaten vorher entfernt. Das Sprachmodell läuft auf unserer eigenen Hardware in Deutschland, nicht bei einem externen KI-Anbieter."
 
 msgid "For self-employed tutors"
 msgstr "Für selbstständige Nachhilfelehrer"
@@ -8123,9 +8106,6 @@ msgstr "Monatsübersicht"
 msgid "Amounts by lesson status (year view)"
 msgstr "Beträge nach Stundenstatus (Jahresansicht)"
 
-msgid "e.g. focus areas, weak points of the student, special requests..."
-msgstr "z. B. Schwerpunkte, Schwächen des Schülers, besondere Wünsche..."
-
 msgid "Lessons table"
 msgstr "Lektionen"
 
@@ -8190,3 +8170,30 @@ msgstr "Das ist die Anmeldung für Tutoren. Eltern und Schüler melden sich im P
 
 msgid "Parent or student? Please use the portal login."
 msgstr "Elternteil oder Schüler? Bitte nutze den Portal-Login."
+
+msgid "Draft structured lesson plans with AI. The language model runs on our own hardware in Germany. Please do not put personal details into notes or documents."
+msgstr "Stundenpläne als Entwurf mit KI erstellen. Das KI-Sprachmodell läuft auf eigener Hardware in Deutschland. Bitte keine persönlichen Angaben in Hinweise oder Dokumente schreiben."
+
+msgid "AI on our own hardware"
+msgstr "KI auf eigener Hardware"
+
+msgid "The AI language model for lesson planning runs on our own hardware in Germany. Certain known personal details are replaced automatically before processing. Please do not enter confidential or personal information into free text or uploaded documents."
+msgstr "Das KI-Sprachmodell für die Unterrichtsplanung läuft auf eigener Hardware in Deutschland. Bestimmte bekannte personenbezogene Angaben werden vor der Verarbeitung automatisch ersetzt. Bitte gib keine vertraulichen oder personenbezogenen Informationen in freie Texte oder hochgeladene Dokumente ein."
+
+msgid "How your data is processed for AI lesson plans"
+msgstr "Datenverarbeitung bei KI-Lektionsplänen"
+
+msgid "Automatic masking is limited: it only recognises certain known details, such as this student's name, email addresses and phone numbers. Do not enter confidential or personal information, such as other names, nicknames, addresses, dates of birth or health information."
+msgstr "Die automatische Ersetzung ist begrenzt: Sie erkennt nur bestimmte bekannte Angaben, zum Beispiel den Namen dieses Schülers, E-Mail-Adressen und Telefonnummern. Gib keine vertraulichen oder personenbezogenen Informationen ein, etwa andere Namen, Spitznamen, Anschriften, Geburtsdaten oder Gesundheitsangaben."
+
+msgid "e.g. topic, level of difficulty, type of exercises (no names or personal details)"
+msgstr "z. B. Thema, Schwierigkeit, Art der Aufgaben (keine Namen oder persönlichen Angaben)"
+
+msgid "The text in the PDF is sent to the language model. Only upload material without names or personal details, and check headers, footers and filled-in fields first."
+msgstr "Der Text aus dem PDF geht an das Sprachmodell. Lade nur Material ohne Namen und persönliche Angaben hoch und prüfe vorher Kopfzeilen, Fußzeilen und ausgefüllte Felder."
+
+msgid "Please confirm that your notes and material contain no confidential or personal information."
+msgstr "Bitte bestätige, dass deine Hinweise und dein Material keine vertraulichen oder personenbezogenen Informationen enthalten."
+
+msgid "I have checked: my notes and material contain no confidential or personal information. (Required if you add notes or a PDF.)"
+msgstr "Ich habe geprüft: Meine Hinweise und mein Material enthalten keine vertraulichen oder personenbezogenen Informationen. (Pflicht, wenn du Hinweise oder ein PDF mitgibst.)"
