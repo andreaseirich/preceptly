@@ -110,15 +110,11 @@
     {% else %}
     <p>{% trans "Generate an AI-powered lesson plan for this lesson." %}</p>
     {% endif %}
-    <form method="post" action="{% url 'ai:generate_lesson_plan' lesson.pk %}" style="margin-top: 15px;">
+    <form method="post" action="{% url 'ai:preview_lesson_plan' lesson.pk %}" style="margin-top: 15px;">
         {% csrf_token %}
         <input type="hidden" name="next" value="{% url 'lesson_plans:lesson_plan' lesson_id=lesson.pk %}?year={{ year }}&month={{ month }}&day={{ day }}">
         <button type="submit" class="btn" style="background: var(--accent); color: var(--on-accent, #fff);">
-            {% if has_lesson_plan %}
-                {% icon "refresh-cw" %} {% trans "Regenerate AI Lesson Plan" %}
-            {% else %}
-                {% icon "sparkles" %} {% trans "Generate AI Lesson Plan" %}
-            {% endif %}
+            {% icon "sparkles" %} {% trans "Continue to preview" %}
         </button>
     </form>
 </div>

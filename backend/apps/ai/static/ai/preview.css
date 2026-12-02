@@ -1,0 +1,25 @@
+/* Preview before sending to the language model */
+.ai-preview { max-width: 760px; overflow-wrap: anywhere; }
+.ai-preview .alert-info p, .ai-preview .alert-warning p { margin: 0 0 var(--space-2); }
+.ai-preview .alert-info p:last-child, .ai-preview .alert-warning p:last-child { margin-bottom: 0; }
+.ai-preview label { display: block; margin: var(--space-3) 0 var(--space-1); }
+.ai-preview textarea { width: 100%; }
+.ai-hint { font-size: 0.95rem; color: var(--ink-soft); margin: 0 0 var(--space-2); }
+.ai-section { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-card); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); }
+.ai-section h3 { margin: 0 0 var(--space-2); font-size: 1.05rem; }
+.ai-section dl { margin: 0; }
+.ai-section dt { font-weight: 600; margin-top: var(--space-2); }
+.ai-section dd { margin: 0; }
+.ai-section dd.ai-text { white-space: pre-wrap; }
+.ai-preview mark { background: #ffe58a; color: #1c1c1c; border-radius: 3px; padding: 0 3px; font-weight: 600; }
+.ai-preview details { margin: var(--space-3) 0; }
+.ai-preview summary { cursor: pointer; padding: var(--space-3) 0; min-height: 44px; }
+.ai-raw { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-preview label.ai-confirm { display: flex; gap: var(--space-3); align-items: flex-start; font-weight: 400; margin-top: var(--space-5); padding: var(--space-2) 0; }
+.ai-confirm input { width: 24px; height: 24px; min-width: 24px; margin: 0; }
+.ai-preview .btn { min-height: 48px; }
+@media (max-width: 640px) { .ai-preview .ai-wide { width: 100%; } }
+/* The install hint floats over the bottom of the screen and would cover the buttons */
+body:has(.ai-preview) .pwa-banner { display: none; }
+/* On small screens the sticky header with its notices would cover much of the text to be checked */
+@media (max-width: 820px) { body:has(.ai-preview) .site-header { position: static; } }

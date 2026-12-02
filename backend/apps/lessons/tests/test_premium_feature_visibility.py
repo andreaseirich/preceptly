@@ -69,7 +69,8 @@ class PremiumFeatureVisibilityTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
         # Check that premium button is present (not disabled)
-        self.assertContains(response, "KI-Lektionsplan generieren")
+        self.assertContains(response, "Weiter zur Vorschau")
+        self.assertContains(response, reverse("ai:preview_lesson_plan", args=[self.lesson.pk]))
         self.assertNotContains(response, "nur für Premium-Nutzer verfügbar")
 
     def test_non_premium_user_sees_disabled_button(self):
