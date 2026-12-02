@@ -14,6 +14,7 @@ from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
 
 from apps.ai.client import LLMClient, LLMClientError, LLMServiceUnavailableError
+from apps.ai.preview import prompt_digest
 from apps.ai.prompts import build_lesson_plan_prompt, extract_subject_from_student
 from apps.ai.utils_safety import redact_free_text, sanitize_context, strip_injection_patterns
 from apps.contracts.models import Contract
@@ -23,6 +24,12 @@ from apps.lessons.models import Session
 
 class LessonPlanGenerationError(Exception):
     """Exception for errors in lesson plan generation."""
+
+    pass
+
+
+class PreviewOutdatedError(Exception):
+    """The prompt no longer matches the one the user confirmed in the preview."""
 
     pass
 
@@ -94,8 +101,74 @@ class LessonPlanService:
             "previous_lessons": previous_sessions_data,
         }
 
+    def prepare_request(
+        self, session: Session, user, extra_notes: str = "", extra_pdf_text: str = ""
+    ) -> Dict[str, str]:
+        """
+        Builds exactly what would be sent to the language model. Used for the
+        preview and for sending, so both always show the same text.
+
+        Returns:
+            Dict with system_prompt, user_prompt and the masked extra_notes and
+            extra_pdf_text.
+        """
+        if user is None or session.contract.user_id != user.id:
+            raise PermissionDenied("Session does not belong to user.")
+
+        raw_context = self.gather_context(session)
+        safe_context = sanitize_context(raw_context)
+        contract = session.contract
+        student_names = [
+            f"{contract.first_name} {contract.last_name}",
+            contract.first_name,
+            contract.last_name,
+        ]
+        other_names = []
+        for first, last in (
+            Contract.objects.filter(user=user)
+            .exclude(pk=contract.pk)
+            .values_list("first_name", "last_name")
+        ):
+            other_names += [f"{first} {last}", first, last]
+        known_values = [contract.school, contract.phone, contract.email, contract.parent_email]
+
+        def mask(text: str) -> str:
+            # Repeat until stable, so that masking the shown text again changes nothing.
+            text = (text or "").replace("\r\n", "\n").strip()
+            for _round in range(3):
+                masked = strip_injection_patterns(
+                    redact_free_text(text, student_names, other_names, known_values)
+                ).strip()
+                if masked == text:
+                    break
+                text = masked
+            return text
+
+        extra_notes = mask(extra_notes)
+        extra_pdf_text = mask(extra_pdf_text)
+        # Fach und Klassenstufe sind ebenfalls frei eingetippt
+        for key in ("grade", "subjects"):
+            safe_context["student"][key] = redact_free_text(
+                safe_context["student"].get(key, ""), student_names, other_names, known_values
+            )
+
+        system_prompt, user_prompt = build_lesson_plan_prompt(
+            session, safe_context, extra_notes=extra_notes, extra_pdf_text=extra_pdf_text
+        )
+        return {
+            "system_prompt": system_prompt,
+            "user_prompt": user_prompt,
+            "extra_notes": extra_notes,
+            "extra_pdf_text": extra_pdf_text,
+        }
+
     def generate_lesson_plan(
-        self, session: Session, user=None, extra_notes: str = "", extra_pdf_text: str = ""
+        self,
+        session: Session,
+        user=None,
+        extra_notes: str = "",
+        extra_pdf_text: str = "",
+        expected_digest: Optional[str] = None,
     ) -> LessonPlan:
         """
         Generates an AI lesson plan for a session. Always generates a fresh
@@ -131,35 +204,13 @@ class LessonPlanService:
             raise LessonPlanGenerationError(_("Rate limit reached. Please try again later."))
         cache.set(rate_key, current_count + 1, 3600)
 
-        # Gather context and apply PII protection
-        raw_context = self.gather_context(session)
-        safe_context = sanitize_context(raw_context)
-        contract = session.contract
-        student_names = [
-            f"{contract.first_name} {contract.last_name}",
-            contract.first_name,
-            contract.last_name,
-        ]
-        other_names = []
-        for first, last in (
-            Contract.objects.filter(user=user)
-            .exclude(pk=contract.pk)
-            .values_list("first_name", "last_name")
+        # Gather context, apply PII protection and build the prompt
+        prepared = self.prepare_request(session, user, extra_notes, extra_pdf_text)
+        system_prompt, user_prompt = prepared["system_prompt"], prepared["user_prompt"]
+        if expected_digest is not None and expected_digest != prompt_digest(
+            system_prompt, user_prompt
         ):
-            other_names += [f"{first} {last}", first, last]
-        known_values = [contract.school, contract.phone, contract.email, contract.parent_email]
-        extra_notes = redact_free_text(extra_notes, student_names, other_names, known_values)
-        extra_pdf_text = redact_free_text(extra_pdf_text, student_names, other_names, known_values)
-        # Fach und Klassenstufe sind ebenfalls frei eingetippt
-        for key in ("grade", "subjects"):
-            safe_context["student"][key] = redact_free_text(
-                safe_context["student"].get(key, ""), student_names, other_names, known_values
-            )
-
-        # Build prompt
-        system_prompt, user_prompt = build_lesson_plan_prompt(
-            session, safe_context, extra_notes=extra_notes, extra_pdf_text=extra_pdf_text
-        )
+            raise PreviewOutdatedError()
 
         # [MEDIUM] Lock entkoppeln: nur In-Progress-Check + Placeholder in atomarer
         # Transaktion, LLM-Call AUSSERHALB des Locks (verhindert DoS durch lange

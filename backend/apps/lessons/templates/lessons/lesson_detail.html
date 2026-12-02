@@ -258,16 +258,16 @@
         </div>
     </div>
     {% endif %}
-    <form method="post" action="{% url 'ai:generate_lesson_plan' lesson.pk %}" enctype="multipart/form-data" style="margin-top: 15px;">
+    <form method="post" action="{% url 'ai:preview_lesson_plan' lesson.pk %}" enctype="multipart/form-data" style="margin-top: 15px;">
         {% csrf_token %}
         <input type="hidden" name="next" value="{% url 'lessons:detail' lesson.pk %}?year={{ year|default:lesson.date.year }}&month={{ month|default:lesson.date.month }}&day={{ day|default:lesson.date.day }}">
         <div style="margin-bottom: 10px;">
-            <label for="id_extra_notes" style="display: block; margin-bottom: 4px;">Zusätzliche Hinweise für die KI (optional)</label>
+            <label for="id_extra_notes" style="display: block; margin-bottom: 4px;">{% trans "Additional notes for the AI (optional)" %}</label>
             <p id="ai-notes-warning" class="alert-warning" style="margin: 0 0 6px; font-size: 0.9em;">{% trans "Automatic masking is limited: it only recognises certain known details, such as this student's name, email addresses and phone numbers. Do not enter confidential or personal information, such as other names, nicknames, addresses, dates of birth or health information." %} <a href="{% url 'core:ai_data' %}" target="_blank" rel="noopener">{% trans "How your data is processed for AI lesson plans" %}</a></p>
             <textarea name="extra_notes" id="id_extra_notes" aria-describedby="ai-notes-warning" rows="3" maxlength="2000" style="width: 100%;" placeholder="{% trans 'e.g. topic, level of difficulty, type of exercises (no names or personal details)' %}"></textarea>
         </div>
         <div style="margin-bottom: 10px;">
-            <label for="id_extra_pdf" style="display: block; margin-bottom: 4px;">Material als PDF hochladen (optional, max. 5 MB)</label>
+            <label for="id_extra_pdf" style="display: block; margin-bottom: 4px;">{% trans "Upload material as PDF (optional, max. 5 MB)" %}</label>
             <p id="ai-pdf-warning" class="alert-warning" style="margin: 0 0 6px; font-size: 0.9em;">{% trans "The text in the PDF is sent to the language model. Only upload material without names or personal details, and check headers, footers and filled-in fields first." %}</p>
             <input type="file" name="extra_pdf" id="id_extra_pdf" accept="application/pdf" aria-describedby="ai-pdf-warning">
         </div>
@@ -288,12 +288,8 @@
             update();
         })();
         </script>
-        <button type="submit" class="btn" style="background: var(--accent); color: var(--on-accent, #fff);">
-            {% if has_lesson_plan %}
-                {% icon "refresh-cw" %} KI-Lektionsplan neu generieren
-            {% else %}
-                {% icon "sparkles" %} KI-Lektionsplan generieren
-            {% endif %}
+        <button type="submit" class="btn">
+            {% icon "sparkles" %} {% trans "Continue to preview" %}
         </button>
     </form>
 </div>

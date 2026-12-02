@@ -1,0 +1,71 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Check before sending" %} - Preceptly{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'ai/preview.css' %}">
+<div class="ai-preview">
+<h1>{% trans "Check before sending" %}</h1>
+{% if notice %}<p class="alert-warning" role="alert">{{ notice }}</p>{% endif %}
+
+<div class="alert-info">
+    <p><strong>{% trans "Nothing has been sent to the language model yet." %}</strong></p>
+    <p>{% trans "To build this preview, the Preceptly application and its database (Railway, USA) have already processed your entries. The language model runs on our own hardware in Germany." %}</p>
+</div>
+<div class="alert-warning">
+    <p><strong>{% trans "Automatic masking is not anonymisation." %}</strong> {% trans "Nicknames, names of other people, health details, addresses and numbers can remain in the text. Read it and remove such details yourself." %}</p>
+    <p><a href="{% url 'core:ai_data' %}" target="_blank" rel="noopener">{% trans "How your data is processed for AI lesson plans" %}</a></p>
+</div>
+
+<form method="post" action="{% url 'ai:generate_lesson_plan' lesson.pk %}" data-ai-preview>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <input type="hidden" name="preview_token" value="{{ preview_token }}">
+
+    <h2>{% trans "Your entries (editable)" %}</h2>
+    <label for="id_extra_notes">{% trans "Your notes for the AI" %}</label>
+    <textarea name="extra_notes" id="id_extra_notes" rows="4" maxlength="{{ max_notes }}" data-ai-input>{{ extra_notes }}</textarea>
+    <label for="id_extra_pdf_text">{% trans "Text from your PDF" %}</label>
+    <p id="pdf-hint" class="ai-hint">{% blocktrans %}Only this text is used: at most the first 15 pages and {{ max_pdf }} characters. It can include headers, footers and invisible text. Images are not sent.{% endblocktrans %}</p>
+    <textarea name="extra_pdf_text" id="id_extra_pdf_text" aria-describedby="pdf-hint" rows="8" maxlength="{{ max_pdf }}" data-ai-input>{{ extra_pdf_text }}</textarea>
+    <p><button type="submit" class="btn btn-secondary ai-wide" formaction="{% url 'ai:preview_lesson_plan' lesson.pk %}" formnovalidate>{% trans "Update preview" %}</button></p>
+
+    <h2>{% trans "This goes to the language model" %}</h2>
+    <p class="ai-hint">{% blocktrans %}Marked places were replaced automatically: {{ replaced_count }}.{% endblocktrans %} {% trans "Stored notes about lessons and students are never sent as text." %}</p>
+    {% for section in sections %}
+    <section class="ai-section">
+        {% if section.title %}<h3>{{ section.title }}</h3>{% endif %}
+        <dl>
+        {% for row in section.rows %}
+            {% if row.label %}<dt>{{ row.label }}</dt>{% endif %}
+            <dd{% if row.block %} class="ai-text"{% endif %}>{{ row.value }}</dd>
+        {% endfor %}
+        </dl>
+    </section>
+    {% endfor %}
+    <p class="ai-hint">{% trans "In addition, a fixed request to create a lesson plan is sent. The complete wording is below." %}</p>
+
+    <details>
+        <summary>{% trans "Show the technical model request (in German)" %}</summary>
+        <pre class="box-section ai-raw">{{ prompt_html }}</pre>
+    </details>
+    <details>
+        <summary>{% trans "Show the fixed system instruction (contains none of your data, in German)" %}</summary>
+        <pre class="box-section ai-raw">{{ system_prompt }}</pre>
+    </details>
+
+    <p class="alert-warning" data-ai-changed hidden role="status">{% trans "You changed the text. Update the preview before sending." %}</p>
+    <label for="id_confirm" class="ai-confirm">
+        <input type="checkbox" name="confirm_no_personal_data" value="1" id="id_confirm" required>
+        <span>{% trans "I have checked the content and removed personal and confidential information." %}</span>
+    </label>
+    <div class="btn-group">
+        <button type="submit" class="btn" data-ai-send>{% trans "Send to the AI" %}</button>
+        <a class="btn btn-secondary" href="{{ next_url }}">{% trans "Cancel" %}</a>
+    </div>
+    <p class="ai-hint">{% blocktrans %}This preview is valid for {{ valid_minutes }} minutes and can be sent once.{% endblocktrans %} {% trans "The preview is not saved in the database. A larger PDF is kept in a temporary file only while it is being read." %}</p>
+</form>
+</div>
+<script src="{% static 'ai/preview.js' %}" nonce="{{ csp_nonce }}" defer></script>
+{% endblock %}

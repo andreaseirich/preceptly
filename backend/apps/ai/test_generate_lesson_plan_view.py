@@ -61,32 +61,27 @@ class GenerateLessonPlanExtraContextTest(TestCase):
             llm_model="test-model",
         )
 
-    @patch("apps.ai.views.LessonPlanService")
-    def test_extra_notes_and_pdf_are_forwarded_to_the_service(self, mock_service_class):
-        mock_service = mock_service_class.return_value
-        mock_service.generate_lesson_plan.return_value = self._fake_plan()
-        pdf_bytes = _make_pdf("Aufgabe: Bruchrechnung")
-
-        self.client.post(
-            reverse("ai:generate_lesson_plan", kwargs={"lesson_id": self.session.pk}),
+    def test_extra_notes_and_pdf_appear_in_the_preview(self):
+        response = self.client.post(
+            reverse("ai:preview_lesson_plan", kwargs={"lesson_id": self.session.pk}),
             data={
                 "extra_notes": "Bitte auf Textaufgaben eingehen",
                 "confirm_no_personal_data": "1",
                 "extra_pdf": SimpleUploadedFile(
-                    "worksheet.pdf", pdf_bytes, content_type="application/pdf"
+                    "worksheet.pdf",
+                    _make_pdf("Aufgabe: Bruchrechnung"),
+                    content_type="application/pdf",
                 ),
             },
         )
 
-        mock_service.generate_lesson_plan.assert_called_once()
-        call_kwargs = mock_service.generate_lesson_plan.call_args.kwargs
-        self.assertEqual(call_kwargs["extra_notes"], "Bitte auf Textaufgaben eingehen")
-        self.assertIn("Aufgabe: Bruchrechnung", call_kwargs["extra_pdf_text"])
+        self.assertEqual(response.context["extra_notes"], "Bitte auf Textaufgaben eingehen")
+        self.assertIn("Aufgabe: Bruchrechnung", response.context["extra_pdf_text"])
 
     @patch("apps.ai.views.LessonPlanService")
     def test_corrupt_pdf_upload_is_rejected_without_calling_the_service(self, mock_service_class):
         response = self.client.post(
-            reverse("ai:generate_lesson_plan", kwargs={"lesson_id": self.session.pk}),
+            reverse("ai:preview_lesson_plan", kwargs={"lesson_id": self.session.pk}),
             data={
                 "confirm_no_personal_data": "1",
                 "extra_pdf": SimpleUploadedFile(
@@ -99,23 +94,17 @@ class GenerateLessonPlanExtraContextTest(TestCase):
         mock_service_class.return_value.generate_lesson_plan.assert_not_called()
         self.assertContains(response, "PDF-Datei konnte nicht gelesen werden")
 
-    @patch("apps.ai.views.LessonPlanService")
-    def test_generation_works_without_any_extra_context(self, mock_service_class):
-        mock_service = mock_service_class.return_value
-        mock_service.generate_lesson_plan.return_value = self._fake_plan()
-
-        self.client.post(
-            reverse("ai:generate_lesson_plan", kwargs={"lesson_id": self.session.pk}),
-            data={},
+    def test_preview_works_without_any_extra_context(self):
+        response = self.client.post(
+            reverse("ai:preview_lesson_plan", kwargs={"lesson_id": self.session.pk}), data={}
         )
 
-        call_kwargs = mock_service.generate_lesson_plan.call_args.kwargs
-        self.assertEqual(call_kwargs["extra_notes"], "")
-        self.assertEqual(call_kwargs["extra_pdf_text"], "")
+        self.assertEqual(response.context["extra_notes"], "")
+        self.assertEqual(response.context["extra_pdf_text"], "")
 
     @patch("apps.ai.views.LessonPlanService")
     def test_own_input_without_confirmation_is_not_processed(self, mock_service_class):
-        url = reverse("ai:generate_lesson_plan", kwargs={"lesson_id": self.session.pk})
+        url = reverse("ai:preview_lesson_plan", kwargs={"lesson_id": self.session.pk})
         for data in (
             {"extra_notes": "Bitte Brüche üben"},
             {

@@ -366,19 +366,15 @@ class LLMClient:
                 try:
                     error_response = response.json()
                     error_details = error_response.get("error")
+                    # Never log the provider's message: it can echo parts of the input.
                     if isinstance(error_details, dict):
                         logger.error(
-                            "LLM API error status=%s type=%r msg=%r",
+                            "LLM API error status=%s type=%r",
                             response.status_code,
-                            error_details.get("type", "unknown"),
-                            error_details.get("message", ""),
+                            str(error_details.get("type", "unknown"))[:60],
                         )
                     elif error_details is not None:
-                        logger.error(
-                            "LLM API error status=%s error=%r",
-                            response.status_code,
-                            str(error_details),
-                        )
+                        logger.error("LLM API error status=%s", response.status_code)
                 except (ValueError, KeyError):
                     # Parsing des Error-Body fehlgeschlagen – trotzdem loggen für Debugging
                     logger.debug(

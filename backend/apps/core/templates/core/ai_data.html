@@ -17,6 +17,9 @@
     <li><strong>Verbindung:</strong> verschlüsseltes privates Netz (Tailscale).</li>
   </ul>
 
+  <h2>Vorschau vor dem Senden</h2>
+  <p>Bevor etwas an das Sprachmodell geht, siehst du eine Vorschau der Anfrage. Du kannst deine Angaben ändern oder abbrechen. Gesendet wird erst nach deiner Bestätigung, und nur der angezeigte Text zusammen mit der ebenfalls einsehbaren festen Anweisung. Ändert sich der Text, ist eine neue Prüfung nötig. Eine Bestätigung gilt 30 Minuten und nur einmal.</p>
+
   <h2>Was geht an das Sprachmodell?</h2>
   <p>Fach, Klassenstufe, Dauer der Stunde, deine zusätzlichen Hinweise (bis 2000 Zeichen) und Text aus deinem PDF (höchstens 15 Seiten, davon die ersten 2000 Zeichen).</p>
 
@@ -24,14 +27,14 @@
   <ul>
     <li>Die in Preceptly gespeicherten Felder zu Name, Kontaktdaten, Schule und Notizen werden nicht übertragen.</li>
     <li>In Hinweisen, PDF-Text, Fach und Klassenstufe: Namen dieses Schülers (auch im Genitiv) und deiner anderen Schüler, die gespeicherte Schule, erkannte E-Mail-Adressen, Telefonnummern, Geburtsdaten mit Zusatz wie „geb.“, bestimmte Anschriften und Zeilen, die zum Beispiel mit „Name:“ oder „Diagnose:“ beginnen.</li>
-    <li>Wenn du Hinweise oder ein PDF mitgibst, musst du vorher bestätigen, dass nichts Vertrauliches oder Personenbezogenes darin steht.</li>
+    <li>Wenn du Hinweise oder ein PDF mitgibst, musst du schon vor der Vorschau bestätigen, dass nichts Vertrauliches oder Personenbezogenes darin steht. Vor dem Senden bestätigst du, dass du den Inhalt geprüft hast.</li>
   </ul>
 
   <h2>Grenzen</h2>
   <p>Die Ersetzung ist begrenzt und <strong>keine Anonymisierung</strong>. Nicht zuverlässig erkannt werden zum Beispiel Namen von Eltern oder Dritten, Spitznamen, abgewandelte Schreibweisen, andere Anschriften oder Datumsangaben, ungewöhnlich geschriebene Telefonnummern oder Angaben zur Gesundheit. Gib deshalb keine vertraulichen oder personenbezogenen Informationen in freie Texte oder Dokumente ein.</p>
 
   <h2>Was wird gespeichert?</h2>
-  <p>Der erzeugte Plan wird in der Datenbank gespeichert. Er kann Angaben wiedergeben, die du mitgegeben hast. Für deine Hinweise und den PDF-Text gibt es kein eigenes Speicherfeld.</p>
+  <p>Der erzeugte Plan wird in der Datenbank gespeichert. Er kann Angaben wiedergeben, die du mitgegeben hast. Für deine Hinweise und den PDF-Text gibt es kein eigenes Speicherfeld, und die Vorschau wird nicht in der Datenbank gespeichert. Ein größeres PDF liegt nur während des Auslesens in einer temporären Datei. Damit eine Bestätigung nur einmal gilt, wird kurzzeitig eine zufällige Einmal-Kennung ohne deinen Text im Zwischenspeicher vermerkt.</p>
 
   <h2>Verfügbarkeit</h2>
   <p>Das Sprachmodell läuft auf eigener Hardware. Ist sie nicht erreichbar, bekommst du eine Fehlermeldung und kannst es später erneut versuchen.</p>
@@ -48,6 +51,9 @@
     <li><strong>Connection:</strong> encrypted private network (Tailscale).</li>
   </ul>
 
+  <h2>Preview before sending</h2>
+  <p>Before anything goes to the language model, you see a preview of the request. You can change your input or cancel. Nothing is sent until you confirm, and only the text shown is sent, together with the fixed instruction you can also view. If the text changes, you need to check it again. A confirmation is valid for 30 minutes and only once.</p>
+
   <h2>What is sent to the language model?</h2>
   <p>Subject, grade level, lesson duration, your additional notes (up to 2000 characters) and text from your PDF (at most 15 pages, of which the first 2000 characters).</p>
 
@@ -55,14 +61,14 @@
   <ul>
     <li>The fields for name, contact details, school and notes stored in Preceptly are not sent.</li>
     <li>In notes, PDF text, subject and grade level: names of this student (including possessive forms) and of your other students, the stored school, recognised email addresses, phone numbers, dates of birth marked as such, certain addresses and lines starting with, for example, "Name:" or "Diagnosis:".</li>
-    <li>If you add notes or a PDF, you must confirm first that they contain nothing confidential or personal.</li>
+    <li>If you add notes or a PDF, you must confirm even before the preview that they contain nothing confidential or personal. Before sending, you confirm that you have checked the content.</li>
   </ul>
 
   <h2>Limits</h2>
   <p>The replacement is limited and <strong>not anonymisation</strong>. For example, names of parents or other people, nicknames, different spellings, other addresses or dates, unusually written phone numbers or health information are not reliably recognised. So do not enter confidential or personal information into free text or documents.</p>
 
   <h2>What is stored?</h2>
-  <p>The generated plan is stored in the database. It may repeat details you provided. There is no separate storage field for your notes or the PDF text.</p>
+  <p>The generated plan is stored in the database. It may repeat details you provided. There is no separate storage field for your notes or the PDF text, and the preview is not stored in the database. A larger PDF is held in a temporary file only while it is read. So that a confirmation works only once, a random one-time identifier without your text is noted in a cache for a short time.</p>
 
   <h2>Availability</h2>
   <p>The language model runs on our own hardware. If it cannot be reached, you get an error message and can try again later.</p>

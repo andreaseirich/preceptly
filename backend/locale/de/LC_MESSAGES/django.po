@@ -8197,3 +8197,126 @@ msgstr "Bitte bestätige, dass deine Hinweise und dein Material keine vertraulic
 
 msgid "I have checked: my notes and material contain no confidential or personal information. (Required if you add notes or a PDF.)"
 msgstr "Ich habe geprüft: Meine Hinweise und mein Material enthalten keine vertraulichen oder personenbezogenen Informationen. (Pflicht, wenn du Hinweise oder ein PDF mitgibst.)"
+
+msgid "Check before sending"
+msgstr "Vor dem Absenden prüfen"
+
+#, python-format
+msgid "Only this text is used: at most the first 15 pages and %(max_pdf)s characters. It can include headers, footers and invisible text. Images are not sent."
+msgstr "Nur dieser Text wird verwendet: höchstens die ersten 15 Seiten und %(max_pdf)s Zeichen. Er kann Kopfzeilen, Fußzeilen und unsichtbaren Text enthalten. Bilder werden nicht gesendet."
+
+msgid "Update preview"
+msgstr "Vorschau aktualisieren"
+
+#, python-format
+msgid "Marked places were replaced automatically: %(replaced_count)s."
+msgstr "Markierte Stellen wurden automatisch ersetzt: %(replaced_count)s."
+
+msgid "Send to the AI"
+msgstr "An die KI senden"
+
+msgid "Please check the preview before sending."
+msgstr "Bitte prüfe vor dem Absenden die Vorschau."
+
+msgid "The text has changed. Nothing was sent. Please check the new preview."
+msgstr "Der Text hat sich geändert. Es wurde nichts gesendet. Bitte prüfe die neue Vorschau."
+
+msgid "Nothing was sent. Please confirm that you have checked the text."
+msgstr "Es wurde nichts gesendet. Bitte bestätige, dass du den Text geprüft hast."
+
+msgid "This preview has already been sent."
+msgstr "Diese Vorschau wurde bereits gesendet."
+
+msgid "Additional notes for the AI (optional)"
+msgstr "Zusätzliche Hinweise für die KI (optional)"
+
+msgid "Upload material as PDF (optional, max. 5 MB)"
+msgstr "Material als PDF hochladen (optional, max. 5 MB)"
+
+msgid "Continue to preview"
+msgstr "Weiter zur Vorschau"
+
+msgid "An error occurred. Please try again."
+msgstr "Ein Fehler ist aufgetreten. Bitte versuche es erneut."
+
+msgid "Grade level"
+msgstr "Klassenstufe"
+
+msgid "Subject"
+msgstr "Fach"
+
+msgid "Stored lesson notes"
+msgstr "Gespeicherte Stundennotizen"
+
+msgid "Stored student notes"
+msgstr "Gespeicherte Schülernotizen"
+
+msgid "Your additional notes"
+msgstr "Deine zusätzlichen Hinweise"
+
+msgid "Text from your PDF"
+msgstr "Text aus deinem PDF"
+
+msgid "[Removed]"
+msgstr "[Entfernt]"
+
+msgid "[Replaced: student]"
+msgstr "[Ersetzt: Schüler]"
+
+msgid "[Replaced: person]"
+msgstr "[Ersetzt: Person]"
+
+msgid "This function is temporarily unavailable. Nothing was sent to the language model."
+msgstr "Diese Funktion ist gerade nicht verfügbar. Es wurde nichts an das Sprachmodell gesendet."
+
+msgid "Nothing has been sent to the language model yet."
+msgstr "Es wurde noch nichts an das Sprachmodell gesendet."
+
+msgid "To build this preview, the Preceptly application and its database (Railway, USA) have already processed your entries. The language model runs on our own hardware in Germany."
+msgstr "Für diese Vorschau haben die Preceptly-Anwendung und ihre Datenbank (Railway, USA) deine Eingaben bereits verarbeitet. Das Sprachmodell läuft auf unserer eigenen Hardware in Deutschland."
+
+msgid "Automatic masking is not anonymisation."
+msgstr "Das automatische Ersetzen ist keine Anonymisierung."
+
+msgid "Nicknames, names of other people, health details, addresses and numbers can remain in the text. Read it and remove such details yourself."
+msgstr "Spitznamen, Namen anderer Personen, Gesundheitsangaben, Anschriften und Nummern können im Text stehen bleiben. Lies ihn und entferne solche Angaben selbst."
+
+msgid "Your entries (editable)"
+msgstr "Deine Eingaben (änderbar)"
+
+msgid "Your notes for the AI"
+msgstr "Deine Hinweise an die KI"
+
+msgid "This goes to the language model"
+msgstr "Das geht an das Sprachmodell"
+
+msgid "Stored notes about lessons and students are never sent as text."
+msgstr "Gespeicherte Notizen zu Stunden und Schülern werden nie als Text gesendet."
+
+msgid "In addition, a fixed request to create a lesson plan is sent. The complete wording is below."
+msgstr "Zusätzlich wird die feste Bitte um einen Unterrichtsplan gesendet. Den vollständigen Wortlaut findest du unten."
+
+msgid "Show the technical model request (in German)"
+msgstr "Technische Modellanfrage anzeigen"
+
+msgid "Show the fixed system instruction (contains none of your data, in German)"
+msgstr "Feste Systemanweisung anzeigen (enthält keine Daten von dir)"
+
+msgid "You changed the text. Update the preview before sending."
+msgstr "Du hast den Text geändert. Aktualisiere vor dem Senden die Vorschau."
+
+msgid "I have checked the content and removed personal and confidential information."
+msgstr "Ich habe die Inhalte geprüft und personenbezogene sowie vertrauliche Angaben entfernt."
+
+msgid "The preview is not saved in the database. A larger PDF is kept in a temporary file only while it is being read."
+msgstr "Die Vorschau wird nicht in der Datenbank gespeichert. Ein größeres PDF liegt nur während des Auslesens in einer temporären Datei."
+
+#, python-format
+msgid "This preview is valid for %(valid_minutes)s minutes and can be sent once."
+msgstr "Diese Vorschau gilt %(valid_minutes)s Minuten und kann einmal gesendet werden."
+
+#, python-format
+msgid "%(count)s minute"
+msgid_plural "%(count)s minutes"
+msgstr[0] "%(count)s Minute"
+msgstr[1] "%(count)s Minuten"
