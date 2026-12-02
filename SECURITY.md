@@ -46,10 +46,10 @@ All security-related information will be handled confidentially and will not be 
 
 ## LLM & Privacy Policy
 
-- **PII Sanitizer**: Prompts are sanitized before AI usage (full name, address, email, phone, tax_id, dob, medical_info → `[REDACTED]`).
+- **PII masking (best effort):** Stored fields (name, address, school, email, phone, tax ID, date of birth, medical info, notes) are replaced before prompt creation. Free text and PDF content are only partly masked; see `apps/ai/utils_safety.py`.
 - **Mock Mode Default**: `MOCK_LLM=1` is enabled for demos and CI to avoid external LLM traffic unless explicitly disabled.
 - **No Prompt Logs in Demo Mode**: User prompts/responses are not persisted when running with mock mode.
-- **Sanitized Context Only**: Lesson plans are generated from sanitized context to reduce exposure of personal data.
+- **Reduced, not anonymised:** Prompts may still contain personal data. The application runs on Railway (USA), the model on our own hardware in Germany.
 - **Opt-in for Production**: Live AI calls require setting `LLM_API_KEY` and disabling `MOCK_LLM` explicitly.
 - **Hackathon Demos**: During hackathon demos (e.g., CodeCraze Hackathon), Preceptly runs in `MOCK_LLM` mode with synthetic data only; no real student data or real LLM calls are used.
 

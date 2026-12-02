@@ -1,0 +1,71 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "How your data is processed for AI lesson plans" %} - Preceptly{% endblock %}
+
+{% block content %}
+{% get_current_language as LANGUAGE_CODE %}
+<div style="max-width: 760px;">
+{% if LANGUAGE_CODE|slice:":2" == "de" %}
+  <h1>Datenverarbeitung bei KI-Lektionsplänen</h1>
+  <p>KI-Lektionspläne gehören zum Pro-Tarif. Der Plan ist ein Entwurf, den du selbst prüfst.</p>
+
+  <h2>Wo wird verarbeitet?</h2>
+  <ul>
+    <li><strong>Anwendung und Datenbank:</strong> bei Railway, Region USA (Ost). Alles, was du eingibst oder hochlädst, kommt zuerst dort an und wird dort vor der Anfrage bearbeitet.</li>
+    <li><strong>KI-Sprachmodell:</strong> Qwen 2.5 über Ollama auf unserer eigenen Hardware in Deutschland. Kein externer KI-Anbieter.</li>
+    <li><strong>Verbindung:</strong> verschlüsseltes privates Netz (Tailscale).</li>
+  </ul>
+
+  <h2>Was geht an das Sprachmodell?</h2>
+  <p>Fach, Klassenstufe, Datum, Dauer und Status der Stunde, Daten früherer Stunden, deine zusätzlichen Hinweise (bis 2000 Zeichen) und Text aus deinem PDF (höchstens 15 Seiten, davon die ersten 2000 Zeichen).</p>
+
+  <h2>Was wird vorher ersetzt?</h2>
+  <ul>
+    <li>Die in Preceptly gespeicherten Felder zu Name, Kontaktdaten, Schule und Notizen werden nicht übertragen.</li>
+    <li>In Hinweisen und PDF-Text: der Name dieses Schülers in genau dieser Schreibweise, erkannte E-Mail-Adressen und Telefonnummern.</li>
+  </ul>
+
+  <h2>Grenzen</h2>
+  <p>Die Ersetzung ist begrenzt und <strong>keine Anonymisierung</strong>. Nicht zuverlässig erkannt werden zum Beispiel andere Namen, Spitznamen, abgewandelte Schreibweisen, Anschriften, Geburtsdaten, ungewöhnlich geschriebene Telefonnummern oder Angaben zur Gesundheit. Auch Fach und Klassenstufe werden so übertragen, wie du sie eingetragen hast. Gib deshalb keine vertraulichen oder personenbezogenen Informationen in freie Texte oder Dokumente ein.</p>
+
+  <h2>Was wird gespeichert?</h2>
+  <p>Der erzeugte Plan wird in der Datenbank gespeichert. Er kann Angaben wiedergeben, die du mitgegeben hast. Für deine Hinweise und den PDF-Text gibt es kein eigenes Speicherfeld.</p>
+
+  <h2>Verfügbarkeit</h2>
+  <p>Das Sprachmodell läuft auf eigener Hardware. Ist sie nicht erreichbar, bekommst du eine Fehlermeldung und kannst es später erneut versuchen.</p>
+
+  <p>Rechtlich maßgeblich sind die <a href="{% url 'core:legal_privacy' %}">Datenschutzerklärung</a> und der <a href="{% url 'core:legal_avv' %}">Vertrag zur Auftragsverarbeitung</a>.</p>
+{% else %}
+  <h1>How your data is processed for AI lesson plans</h1>
+  <p>AI lesson plans are part of the Pro plan. The plan is a draft that you check yourself.</p>
+
+  <h2>Where is data processed?</h2>
+  <ul>
+    <li><strong>Application and database:</strong> hosted by Railway, region US East. Everything you type or upload arrives there first and is processed there before the request.</li>
+    <li><strong>AI language model:</strong> Qwen 2.5 via Ollama on our own hardware in Germany. No external AI provider.</li>
+    <li><strong>Connection:</strong> encrypted private network (Tailscale).</li>
+  </ul>
+
+  <h2>What is sent to the language model?</h2>
+  <p>Subject, grade level, date, duration and status of the lesson, data about earlier lessons, your additional notes (up to 2000 characters) and text from your PDF (at most 15 pages, of which the first 2000 characters).</p>
+
+  <h2>What is replaced beforehand?</h2>
+  <ul>
+    <li>The fields for name, contact details, school and notes stored in Preceptly are not sent.</li>
+    <li>In notes and PDF text: this student's name in exactly this spelling, recognised email addresses and phone numbers.</li>
+  </ul>
+
+  <h2>Limits</h2>
+  <p>The replacement is limited and <strong>not anonymisation</strong>. For example, other names, nicknames, different spellings, addresses, dates of birth, unusually written phone numbers or health information are not reliably recognised. Subject and grade level are also sent as you entered them. So do not enter confidential or personal information into free text or documents.</p>
+
+  <h2>What is stored?</h2>
+  <p>The generated plan is stored in the database. It may repeat details you provided. There is no separate storage field for your notes or the PDF text.</p>
+
+  <h2>Availability</h2>
+  <p>The language model runs on our own hardware. If it cannot be reached, you get an error message and can try again later.</p>
+
+  <p>Legally binding are the <a href="{% url 'core:legal_privacy' %}">privacy policy</a> and the <a href="{% url 'core:legal_avv' %}">data processing agreement</a>.</p>
+{% endif %}
+</div>
+{% endblock %}

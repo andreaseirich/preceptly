@@ -42,7 +42,7 @@ Preceptly isn't another generic calendar. It's a purpose-built operating system 
 
 - **Domain-specific conflict engine**: The system detects three types of conflicts that matter to tutors: time overlaps (including travel), blocked personal time, and contract quota violations — automatically preventing double bookings and overcommitment.
 
-- **AI with privacy-first design**: The lesson planning feature uses LLM APIs, but with mandatory PII sanitization and a deterministic mock mode, ensuring no personal data leaves the system during demos or development.
+- **AI with privacy-first design**: The lesson planning feature uses LLM APIs, but with best-effort masking of known personal details and a deterministic mock mode, ensuring no personal data leaves the system during demos or development.
 
 Most tools solve one of these problems. Preceptly integrates all of them into a unified system designed specifically for the tutoring workflow.
 

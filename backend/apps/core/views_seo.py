@@ -51,6 +51,7 @@ _PUBLIC_PAGES = [
     ("core:landing", 1.0, "weekly"),
     ("core:faq", 0.6, "monthly"),
     ("core:legal_imprint", 0.3, "yearly"),
+    ("core:ai_data", 0.3, "monthly"),
     ("core:legal_privacy", 0.3, "monthly"),
     ("core:legal_terms", 0.3, "monthly"),
     ("core:legal_about", 0.3, "yearly"),

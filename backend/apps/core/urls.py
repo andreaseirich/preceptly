@@ -142,5 +142,6 @@ urlpatterns = [
     path("dev/stats/", DevStatsView.as_view(), name="dev_stats"),
     path("csp-report/", csp_report, name="csp_report"),
     path("faq/", views.FaqView.as_view(), name="faq"),
+    path("ai-data/", views.AiDataView.as_view(), name="ai_data"),
     path("review/submit/", views.SubmitReviewView.as_view(), name="submit_review"),
 ]

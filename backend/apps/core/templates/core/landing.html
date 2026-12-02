@@ -107,7 +107,7 @@
         <h3 class="lp-group-label">{% trans "Included from the Pro plan" %}</h3>
         <div class="lp-grid lp-grid--left">
           <div class="lp-card"><span class="lp-icon">{% icon "video" %}</span><h3>{% trans "Integrated Meeting Rooms" %}</h3><p>{% trans "Start a video session directly from a lesson — no external tool needed. Students join via the portal or a link." %}</p></div>
-          <div class="lp-card"><span class="lp-icon">{% icon "sparkles" %}</span><h3>{% trans "AI Lesson Plans" %}</h3><p>{% trans "Generate structured lesson plans with AI — names and contact details are removed first, and the model runs on our own hardware in Germany, not at an external AI provider." %}</p></div>
+          <div class="lp-card"><span class="lp-icon">{% icon "sparkles" %}</span><h3>{% trans "AI Lesson Plans" %}</h3><p>{% trans "Draft structured lesson plans with AI. The language model runs on our own hardware in Germany. Please do not put personal details into notes or documents." %}</p></div>
         </div>
         <p class="lp-more">{% trans "Also in Pro: EÜR tax export, family access with several children on one account, unlimited portal bookings and series, and advanced reports." %}</p>
       </div>
@@ -120,7 +120,7 @@
       <h2 id="lp-trust-title">{% trans "Privacy built into the product" %}</h2>
       <div class="lp-trust" style="margin-top: var(--space-6);">
         <div class="lp-trust-item"><span class="lp-icon">{% icon "shield-check" %}</span><div><h3>{% trans "Data processing agreement in your account" %}</h3><p>{% trans "Accept the data processing agreement (Art. 28 GDPR) directly in your settings." %}</p></div></div>
-        <div class="lp-trust-item"><span class="lp-icon">{% icon "lock" %}</span><div><h3>{% trans "AI without personal data" %}</h3><p>{% trans "For AI lesson plans, names and contact details are removed first. The language model runs on our own hardware in Germany, not at an external AI provider." %}</p></div></div>
+        <div class="lp-trust-item"><span class="lp-icon">{% icon "lock" %}</span><div><h3>{% trans "AI on our own hardware" %}</h3><p>{% trans "The AI language model for lesson planning runs on our own hardware in Germany. Certain known personal details are replaced automatically before processing. Please do not enter confidential or personal information into free text or uploaded documents." %}</p><p><a href="{% url 'core:ai_data' %}">{% trans "How your data is processed for AI lesson plans" %}</a></p></div></div>
       </div>
     </div>
   </section>
