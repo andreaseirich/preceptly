@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Sicherheit (2026-12-12) — Django 6.1.4
+- `pip-audit` meldete sieben Sicherheitslücken in Django 6.1.3 (u. a. CVE-2026-132092), behoben in 6.1.4. Die CI schlug deshalb fehl und Railway hielt das Deployment zurück.
+
 ### Fix (2026-12-12) — Link zur eingestellten EU-Streitbeilegungsplattform entfernt
 - Impressum (eigener Abschnitt) und AGB § 9 (deutsch und englisch) verlinkten noch auf die Plattform der EU zur Online-Streitbeilegung, die am 20.07.2025 eingestellt wurde. Der Hinweis zur Verbraucherschlichtung in den AGB bleibt unverändert.
 
