@@ -27,7 +27,7 @@ pywebpush>=2.0.3
 caldav==3.7.0
 icalendar==7.3.2
 recurring-ical-events==3.8.2
-cryptography==50.0.2
+cryptography==51.0.1
 pypdf==6.21.4
 
 # cache-bust: 2026-06-25
