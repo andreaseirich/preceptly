@@ -6639,21 +6639,6 @@ msgstr "Kontakt"
 msgid "Editorial responsibility"
 msgstr "Inhaltlich Verantwortlicher"
 
-#: templates/legal/imprint.html:31
-msgid "EU online dispute resolution"
-msgstr "EU-Online-Streitbeilegung"
-
-#: templates/legal/imprint.html:32
-msgid ""
-"The European Commission provides a platform for online dispute resolution "
-"(ODR): <a href=\"https://ec.europa.eu/consumers/odr\" target=\"_blank\" "
-"rel=\"noopener noreferrer\">https://ec.europa.eu/consumers/odr</a>"
-msgstr ""
-"Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung "
-"(OS) bereit: <a href=\"https://ec.europa.eu/consumers/odr\" "
-"target=\"_blank\" rel=\"noopener noreferrer\">https://ec.europa.eu/consumers/"
-"odr</a>"
-
 #: templates/legal/privacy.html:4 templates/partials/footer.html:83
 msgid "Privacy Policy"
 msgstr "Datenschutzerklärung"

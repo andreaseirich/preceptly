@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fix (2026-12-12) — Link zur eingestellten EU-Streitbeilegungsplattform entfernt
+- Impressum (eigener Abschnitt) und AGB § 9 (deutsch und englisch) verlinkten noch auf die Plattform der EU zur Online-Streitbeilegung, die am 20.07.2025 eingestellt wurde. Der Hinweis zur Verbraucherschlichtung in den AGB bleibt unverändert.
+
 ### Datenschutz (2026-12-02) — Weniger personenbezogene Angaben an das Sprachmodell
 - Maskierung erweitert (Genitiv, Namen anderer Schüler, gespeicherte Schule und Kontaktwerte, beschriftete Zeilen, Geburtsdaten, Anschriften, Fach und Klassenstufe). Datum, Status und frühere Stunden werden nicht mehr gesendet. Eigene Hinweise und PDFs verlangen eine serverseitig geprüfte Bestätigung. Keine Anonymisierung.
 
