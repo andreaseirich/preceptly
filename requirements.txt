@@ -1,7 +1,7 @@
 # Pygments: CVE-2026-4539 (ReDoS in AdlLexer) is fixed from 2.20.0 (on PyPI since 2026-03-29). Pinned to a release
 # instead of a git revision; the pip-audit ignore is gone (see SECURITY.md).
 Pygments==2.21.0
-asgiref==3.13.0
+asgiref==3.14.0
 channels==4.3.2
 channels-redis==4.3.0
 daphne==4.2.3
@@ -11,22 +11,22 @@ Twisted>=26.10.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 Django==6.1.4
-dj-database-url==3.1.2
-idna==3.20
+dj-database-url==3.2.0
+idna==3.22
 psycopg2-binary==2.9.13
 requests==2.34.2
 sqlparse==0.6.1
 pillow==13.0.0
 reportlab>=5.0.0
 stripe>=15.3.0
-urllib3==2.8.0
+urllib3==2.8.1
 django-ratelimit==4.1.0
 nh3>=0.3.6
 whitenoise>=6.7.0
 pywebpush>=2.0.3
 caldav==3.7.0
-icalendar==7.3.2
-recurring-ical-events==3.8.2
+icalendar==7.3.3
+recurring-ical-events==3.10.3
 cryptography==50.0.2
 pypdf==6.21.4
 
